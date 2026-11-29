@@ -10,13 +10,13 @@
 - `wit.bill-calendar-preview` (unverified WIP source)
 - `wit.field-hours-review` (unverified WIP source)
 - `wit.grocery-planning-preview` (unverified WIP source)
-- `wit.two-source-csv-reconciler` (unfinished source, known CSV parser issue)
-- `wit.regression-plan-forge` (unfinished source, known CSV parser issue)
-- `wit.dependency-critical-path-mapper` (unfinished source, known CSV parser issue)
+- `wit.two-source-csv-reconciler` (current local CLI 0.1.2; earlier browser draft has a known CSV parser issue)
+- `wit.regression-plan-forge` (corrected WIP 0.1.1-public-draft.1; browser acceptance unverified)
+- `wit.dependency-critical-path-mapper` (corrected WIP 0.1.1-public-draft.1; browser acceptance unverified)
 
 The three Everyday WIP packages are 0.1.0, explicitly unverified and non-production. Source and handoff completeness are separate from functional acceptance. Current original preview versions: Invoice Reference Review 0.1.2; Pretax Role Comparison and Documented Compensation Comparison 0.1.2. Invoice 0.1.1 has known malformed-CSV and UTF-8 size-limit defects; use the corrected current version. The general framework contribution intake and private security-reporting lane remain CLOSED. The manifest’s legacy `contribution_intake: closed` still describes that general framework lane; the explicit `extensions.public_tool_contributions` record describes this narrower open lane. This dated policy supersedes older closed-intake text inside historical packages only for these nine IDs.
 
-The three additional draft handoffs (Reconciler and Regression 0.1.0-draft.1; Dependency Mapper 0.1.0-draft.2) retain a reproduced CSV bare-quote parser defect. They have bounded static and Node checks, not current rendered-browser or independent outsider acceptance. The full descriptive inventory is not an intake allowlist.
+The three historical draft handoffs (Reconciler and Regression 0.1.0-draft.1; Dependency Mapper 0.1.0-draft.2) retain a reproduced CSV bare-quote parser defect. For new trials choose the current versions listed above and read their exact limits in the [tool guide](tools/README.md). The corrected CLI and WIP packages have documented local tests; rendered-browser and independent outsider acceptance remain separate. This clarification does not change the nine-ID intake allowlist or its review rules. The full descriptive inventory is not an intake allowlist.
 
 ## Public route
 
