@@ -12,6 +12,7 @@ These are usable starting points from the existing public source releases. Start
 |---|---|---|
 | Organize a project with my existing AI | [First everyday task](FIRST_TASK_2026-10-22.3.md) | Any suitable chat host; a saved or copyable handoff. |
 | Research a question | [General inquiry guide](releases/discovery-scout-2026-11-23/GENERAL_INQUIRIES.md) | Your own AI's actual search capabilities; evidence-linked research. The optional Python preview ranks supplied results. |
+| Find a documented source for a topic | [Scout Knowledge Map public experiment](../experiments/wit-scout-explain/knowledge-map/README.md) | Python 3; exact routing, suggested matches and a local path audit. 28 local tests; ZIP upload reported READY, anonymous download readback pending. |
 | Compare two record exports | [Two-Source CSV Reconciler 0.1.2](two-source-csv-reconciler/0.1.2/README.md) | Node 22+, two CSVs with unique keys; exceptions and counts. Read-only; not a complete accounting system or a tax filer. |
 | Check invoice/payment references | [Invoice Reference Review 0.1.2](invoice-reference-review/0.1.2/README.md) | Local browser, invoice IDs and known positive amounts; exception candidates, not authenticated payments. |
 | Plan a project dependency map | [Dependency & Critical Path Mapper 0.1.1-public-draft.1](dependency-critical-path-mapper/0.1.1-public-draft.1/README.md) | Local browser WIP, fictional example; critical path and float. |
