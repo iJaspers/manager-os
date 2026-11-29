@@ -1,5 +1,7 @@
 # Witburrow public tool source previews
 
+**WIT — Your AI. Upgraded.** [Try Second Accountant](https://www.ijaspers.com/post/second-accountant) or [browse the verified product downloads, source and test results](PORTFOLIO.md).
+
 Versioned, unranked source previews and WIP packages. Read each version's rights notice: some directories carry a scoped MIT license, while others are published for source review without a new blanket license grant. A directory's grant does not apply to the rest of this repository or private originals.
 
 ## Choose a task and start

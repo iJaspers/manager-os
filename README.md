@@ -1,5 +1,7 @@
 # Witburrow (formerly Manager OS / MOS)
 
+**WIT — Your AI. Upgraded.** [Try Second Accountant](https://www.ijaspers.com/post/second-accountant) or [browse the verified product downloads, source and test results](tools/PORTFOLIO.md).
+
 Witburrow is a portable set of operating rules and project records for keeping ongoing work consistent across AI sessions: what is current, where the evidence lives, what changed, who owns the next action and what the assistant may do.
 
 It is not a separate AI model. Witburrow supplies the operating rules around the model: canonical state, authority boundaries, work states, recovery, update governance, regression checks, safe tool use, and compact context management.

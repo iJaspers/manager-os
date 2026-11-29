@@ -1,0 +1,135 @@
+[
+  {
+    "file": "capture-inbox.zip",
+    "url": "https://raw.githubusercontent.com/iJaspers/manager-os/262417a8103552b5c05fc818ba928352b40fb4d0/downloads/portfolio-2026-11-29/capture-inbox.zip",
+    "size": 25826,
+    "sha256": "d614c1b877d7a85cd90c546ec6428c5280420fe0906b52c9b0f0b75691bcb6e3",
+    "members": 12
+  },
+  {
+    "file": "combobreaker.zip",
+    "url": "https://raw.githubusercontent.com/iJaspers/manager-os/262417a8103552b5c05fc818ba928352b40fb4d0/downloads/portfolio-2026-11-29/combobreaker.zip",
+    "size": 50716,
+    "sha256": "2f0dd58682d53ea64bf88270ad7318c925d521fdce9b4a352678ec96771e9d5b",
+    "members": 25
+  },
+  {
+    "file": "connector-builder.zip",
+    "url": "https://raw.githubusercontent.com/iJaspers/manager-os/262417a8103552b5c05fc818ba928352b40fb4d0/downloads/portfolio-2026-11-29/connector-builder.zip",
+    "size": 3670,
+    "sha256": "79ffebd3032be15a8cf164108da21582bd221f3f2b78d9a9e8474c1537b3585f",
+    "members": 4
+  },
+  {
+    "file": "design-studio.zip",
+    "url": "https://raw.githubusercontent.com/iJaspers/manager-os/262417a8103552b5c05fc818ba928352b40fb4d0/downloads/portfolio-2026-11-29/design-studio.zip",
+    "size": 7362,
+    "sha256": "c5ef4ef5da64508dcee6036aea27ef8af3965d53dcd62b155cf76c73318bee25",
+    "members": 9
+  },
+  {
+    "file": "everyday-wit.zip",
+    "url": "https://raw.githubusercontent.com/iJaspers/manager-os/262417a8103552b5c05fc818ba928352b40fb4d0/downloads/portfolio-2026-11-29/everyday-wit.zip",
+    "size": 16013,
+    "sha256": "88ef3969d33e7d2ba8f8732f0d82275b5399930cb73436f8c599f024278cc8ac",
+    "members": 9
+  },
+  {
+    "file": "foundry-utilities.zip",
+    "url": "https://raw.githubusercontent.com/iJaspers/manager-os/262417a8103552b5c05fc818ba928352b40fb4d0/downloads/portfolio-2026-11-29/foundry-utilities.zip",
+    "size": 54119,
+    "sha256": "c195ab270ddf26e5ec199af83d5dac7c6ee383b276ec3734e16fa25bb4f00ac3",
+    "members": 32
+  },
+  {
+    "file": "gutenberg-author-studio.zip",
+    "url": "https://raw.githubusercontent.com/iJaspers/manager-os/262417a8103552b5c05fc818ba928352b40fb4d0/downloads/portfolio-2026-11-29/gutenberg-author-studio.zip",
+    "size": 36699,
+    "sha256": "4fe3f8696615ad967f84c5c0b86be533b4286c04f2a2cf3e3eaee33b8a837d29",
+    "members": 30
+  },
+  {
+    "file": "human-voice.zip",
+    "url": "https://raw.githubusercontent.com/iJaspers/manager-os/262417a8103552b5c05fc818ba928352b40fb4d0/downloads/portfolio-2026-11-29/human-voice.zip",
+    "size": 14801,
+    "sha256": "92f704c5eba58b0c5a05d353f2ddbf20d2de35dbb1e18ea127347161ebdb0124",
+    "members": 9
+  },
+  {
+    "file": "life-atlas.zip",
+    "url": "https://raw.githubusercontent.com/iJaspers/manager-os/262417a8103552b5c05fc818ba928352b40fb4d0/downloads/portfolio-2026-11-29/life-atlas.zip",
+    "size": 330797,
+    "sha256": "b7cb1b6a20aff04f1f1f8c9042467206fdec5aec80ba38a852131fbe67048d7f",
+    "members": 9
+  },
+  {
+    "file": "lifeline-drill.zip",
+    "url": "https://raw.githubusercontent.com/iJaspers/manager-os/262417a8103552b5c05fc818ba928352b40fb4d0/downloads/portfolio-2026-11-29/lifeline-drill.zip",
+    "size": 7104,
+    "sha256": "4fa15142788b78915fc5f33cef25c50a70d655902085e145026ba2970f0623d9",
+    "members": 6
+  },
+  {
+    "file": "proof-review.zip",
+    "url": "https://raw.githubusercontent.com/iJaspers/manager-os/262417a8103552b5c05fc818ba928352b40fb4d0/downloads/portfolio-2026-11-29/proof-review.zip",
+    "size": 68668,
+    "sha256": "a55c7633ecaea9fcaed3fea9e3db125d57149d598363595b33a311436eea36f2",
+    "members": 26
+  },
+  {
+    "file": "scout-hive.zip",
+    "url": "https://raw.githubusercontent.com/iJaspers/manager-os/262417a8103552b5c05fc818ba928352b40fb4d0/downloads/portfolio-2026-11-29/scout-hive.zip",
+    "size": 8309,
+    "sha256": "cc14b12ff6c7099a1ac50473bee39ccf61671f4e68fe2d7e2858d8055d476be0",
+    "members": 9
+  },
+  {
+    "file": "second-accountant.zip",
+    "url": "https://raw.githubusercontent.com/iJaspers/manager-os/262417a8103552b5c05fc818ba928352b40fb4d0/downloads/portfolio-2026-11-29/second-accountant.zip",
+    "size": 177323,
+    "sha256": "3821a4193e88e825c051e604ad0ae79c49b33b8d1477c86c0f7f16ff3f975a49",
+    "members": 98
+  },
+  {
+    "file": "stonks.zip",
+    "url": "https://raw.githubusercontent.com/iJaspers/manager-os/262417a8103552b5c05fc818ba928352b40fb4d0/downloads/portfolio-2026-11-29/stonks.zip",
+    "size": 17938,
+    "sha256": "653ee856c8357b236429221a91efee00f01bba50e55c331133e78a212b05d33a",
+    "members": 14
+  },
+  {
+    "file": "storyforge.zip",
+    "url": "https://raw.githubusercontent.com/iJaspers/manager-os/262417a8103552b5c05fc818ba928352b40fb4d0/downloads/portfolio-2026-11-29/storyforge.zip",
+    "size": 59983,
+    "sha256": "828752cd46d9a771c52a18a33446c3df3c6d1546bd71151a12fe6ffd3058135f",
+    "members": 20
+  },
+  {
+    "file": "synapse-lifeform.zip",
+    "url": "https://raw.githubusercontent.com/iJaspers/manager-os/262417a8103552b5c05fc818ba928352b40fb4d0/downloads/portfolio-2026-11-29/synapse-lifeform.zip",
+    "size": 3303,
+    "sha256": "008d6608773f0c31ce14e5e999ea1a7097d79dd052e01b7fd8af416bbbb971c8",
+    "members": 6
+  },
+  {
+    "file": "wit-broadcast.zip",
+    "url": "https://raw.githubusercontent.com/iJaspers/manager-os/262417a8103552b5c05fc818ba928352b40fb4d0/downloads/portfolio-2026-11-29/wit-broadcast.zip",
+    "size": 8071,
+    "sha256": "367cbb589cce2b4344ddfec6015ae0ff54e84872e9875b390734c88e6507883c",
+    "members": 7
+  },
+  {
+    "file": "wit-operator.zip",
+    "url": "https://raw.githubusercontent.com/iJaspers/manager-os/262417a8103552b5c05fc818ba928352b40fb4d0/downloads/portfolio-2026-11-29/wit-operator.zip",
+    "size": 10092,
+    "sha256": "abd31ca135937ad896c867f09840dffc931054229786bfb5f76c241d40e64f5a",
+    "members": 7
+  },
+  {
+    "file": "wrong-arcade.zip",
+    "url": "https://raw.githubusercontent.com/iJaspers/manager-os/262417a8103552b5c05fc818ba928352b40fb4d0/downloads/portfolio-2026-11-29/wrong-arcade.zip",
+    "size": 23422,
+    "sha256": "343cbc3d173a988d5d0d4aa9275456999b2578432d8190ab5ba1e6ad3529b227",
+    "members": 5
+  }
+]
