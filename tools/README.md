@@ -2,6 +2,28 @@
 
 Versioned, unranked source previews and WIP packages. Read each version's rights notice: some directories carry a scoped MIT license, while others are published for source review without a new blanket license grant. A directory's grant does not apply to the rest of this repository or private originals.
 
+## Choose a task and start
+
+These are usable starting points from the existing public source releases. Start with the included fictional example before using your own permitted local files. No new subscription or mandatory tool install is needed for the chat-only route.
+
+| I want to… | Start here | Requirements and expected result |
+|---|---|---|
+| Organize a project with my existing AI | [First everyday task](FIRST_TASK_2026-10-22.3.md) | Any suitable chat host; a saved or copyable handoff. |
+| Research a question | [General inquiry guide](releases/discovery-scout-2026-11-23/GENERAL_INQUIRIES.md) | Your own AI's actual search capabilities; evidence-linked research. The optional Python preview ranks supplied results. |
+| Compare two record exports | [Two-Source CSV Reconciler 0.1.2](two-source-csv-reconciler/0.1.2/README.md) | Node 22+, two CSVs with unique keys; exceptions and counts. Read-only; not a complete accounting system or a tax filer. |
+| Check invoice/payment references | [Invoice Reference Review 0.1.2](invoice-reference-review/0.1.2/README.md) | Local browser, invoice IDs and known positive amounts; exception candidates, not authenticated payments. |
+| Plan a project dependency map | [Dependency & Critical Path Mapper 0.1.1-public-draft.1](dependency-critical-path-mapper/0.1.1-public-draft.1/README.md) | Local browser WIP, fictional example; critical path and float. |
+| Design regression tests | [Regression Plan Forge 0.1.1-public-draft.1](regression-plan-forge/0.1.1-public-draft.1/README.md) | Local browser WIP; proposed tests, not executed tests. |
+| Check what my AI can actually do | [Connector Doctor 0.2.2-public-draft.1](connector-doctor/0.2.2-public-draft.1/README.md) | Chat-only instructions or optional Node runtime; capability checks without granting permissions. |
+| Review a project handoff | [Source-linked Handoff Review 0.1.0-public-draft.1](source-linked-handoff-review/0.1.0-public-draft.1/README.md) | Python 3.12+ optional; structural review of a proposed handoff, not evidence authentication or approval. |
+| Play a game | [The Wrong Arcade](https://headless-ahvukxjxnqc-thatianguy-140a.wix-site-host.com/) | Separate browser site; no AI setup required. |
+
+For accounting preparation, the [accounting-evidence first task](FIRST_TASK_2026-10-22.3.md#accounting-evidence-start-with-one-discrepancy) connects existing public components. It is not a release of the complete Second Accountant engine. Keep real financial data private.
+
+For a phone, start with [the chat-first phone guide](releases/discovery-scout-2026-11-23/START_HERE_PHONE.md). Browser and CLI tools retain their individual host and device limits. Do not assume mobile-native installation or compatibility.
+
+The sections below preserve release history. Choose the latest explicitly documented version for new trials; older drafts are historical. Source-visible WIP is not production acceptance. See [contribution scope](../CONTRIBUTING.md) before submitting changes.
+
 ## Research previews — 23 November 2026
 
 - [WIT, Discovery and Scout public bundle and phone guide](releases/discovery-scout-2026-11-23/README.md).
@@ -45,7 +67,7 @@ MIT permits forks and redistribution with notices. Each WIP includes a HANDOFF_T
 
 ## Additional unfinished source handoffs: 2026-10-24
 
-These three scoped-MIT prototypes include editable HTML/JavaScript, fictional fixtures, tests, provenance, limits and a concrete next task. All have a reproduced bare-quote CSV parser defect. Current browser acceptance and outsider pickup-to-release have not been established.
+These three scoped-MIT prototypes include editable HTML/JavaScript, fictional fixtures, tests, provenance, limits and a concrete next task. These historical versions have a reproduced bare-quote CSV parser defect. For new trials, use Reconciler 0.1.2 (CLI), Regression Plan Forge 0.1.1-public-draft.1 and Dependency Mapper 0.1.1-public-draft.1 above. Current browser acceptance and outsider pickup-to-release have not been established.
 
 - [Two Source Csv Reconciler 0.1.0-draft.1](two-source-csv-reconciler/0.1.0-draft.1/README.md)
 - [Regression Plan Forge 0.1.0-draft.1](regression-plan-forge/0.1.0-draft.1/README.md)
@@ -55,7 +77,7 @@ The legacy CATALOGUE.json projection still carries its prior six-source snapshot
 
 Dependency Mapper draft.2 is an additive packaging correction: its prior Git-source fixture had a newline/hash mismatch. Historical draft.1 stays available; the known functional CSV parser issue remains.
 
-[Browse all-stage descriptive metadata](inventory/2026-10-24/PUBLIC_CATALOGUE.json) and [read the count reconciliation](inventory/2026-10-24/COUNTING_NOTES.md). There are 285 records, not 285 distinct built tools. Nine source IDs are downloadable; 276 records remain descriptions with source-specific next steps.
+[Browse all-stage descriptive metadata](inventory/2026-10-24/PUBLIC_CATALOGUE.json) and [read the count reconciliation](inventory/2026-10-24/COUNTING_NOTES.md). That dated snapshot has 285 records, not 285 distinct built tools: nine source IDs were downloadable and 276 records were descriptions with source-specific next steps. Later additions are listed in this README; do not treat the October count as a current total.
 
 ## Maintainer WIP publication — 2026-11-03
 
