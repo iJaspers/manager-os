@@ -20,6 +20,9 @@
 @media(max-width:650px){.hero{padding-top:15px;padding-bottom:14px}.hero h1{font-size:28px;line-height:1.15}.hero p{display:none}.chapter{margin-top:9px}.controls{display:grid;grid-template-columns:1fr;gap:5px}.take{width:100%;min-width:44px;min-height:44px;order:2;font-size:22px}.give{min-height:44px;order:1;font-size:15px}.give .give-word{display:inline}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<style>
+.learning-resources{margin:12px 5px 0;font-size:14px;color:#c1d5d3}.learning-resources summary{cursor:pointer;min-height:44px;padding:11px 0;color:#e3e9dc}.learning-resources summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}.resource-links{display:grid;gap:7px;margin:12px 0}.resource-links a{display:block;min-height:44px;padding:10px 12px;border:1px solid #57716f;border-radius:9px;color:#f4dca4;text-underline-offset:3px;overflow-wrap:anywhere}.resource-links a:hover{background:#28484d}.resource-links small{display:block;font-size:12px;color:#c1d5d3;text-decoration:none}.resource-note{font-size:12px;line-height:1.6}.resource-note a{color:#d7e9df;text-underline-offset:3px}
+</style>
 </head>
 <body>
 <div class="world" aria-hidden="true"></div>
@@ -38,6 +41,18 @@
   </section>
   <div class="footer-note"><span id="save-status">Progress stays on this browser.</span><button id="about" aria-expanded="false" aria-controls="about-panel">About this demo</button></div>
   <div class="mini-info" id="about-panel" hidden><p><strong>One small Academy activity.</strong> This standalone experiment demonstrates an interactive lesson. It is not connected to the EVERLEARN game or its saves.</p><p>Use + to give a crystal and − to take one back. You can also drag between friends or back to the tray. Each new set chooses four different crystal totals. Complete all four rounds, then Play again for a new set. Reset pieces keeps the current problem and any hints already used.</p><p>Only this activity’s progress is saved in this browser when storage is available. No account, tracking, downloads from other sites, or AI connection is needed. Read-aloud uses your device’s speech service where available.</p><p>“No hints on this problem” describes this activity only. Randomized practice is not a learning assessment.</p></div>
+  <details class="learning-resources" id="learning-resources">
+    <summary>Learn this skill · videos &amp; lessons</summary>
+    <div class="mini-info">
+      <p>Explore equal sharing with Khan Academy. These links open a new tab, so you can return to your game.</p>
+      <div class="resource-links">
+        <a href="https://www.khanacademy.org/math/arithmetic-home/multiply-divide/division-intro/v/the-idea-of-division" target="_blank" rel="noopener noreferrer">Watch: The idea of division <small>Video by Sal Khan · opens Khan Academy</small></a>
+        <a href="https://www.khanacademy.org/math/arithmetic/division-intro" target="_blank" rel="noopener noreferrer">Explore multiplication &amp; division lessons <small>Explanations and practice on Khan Academy</small></a>
+        <a href="https://support.khanacademy.org/hc/en-us/articles/360030470932-Where-can-I-learn-more-about-how-to-use-Khan-Academy-in-my-teaching-practice-and-classroom-routines" target="_blank" rel="noopener noreferrer">Teacher guide: finding lesson-plan templates <small>How to find resources in a Khan Academy teacher account</small></a>
+      </div>
+      <p class="resource-note">EVERLEARN is independent and is not affiliated with or endorsed by Khan Academy. All Khan Academy content is available for free at <a href="https://www.khanacademy.org/" target="_blank" rel="noopener noreferrer">www.khanacademy.org</a>.</p>
+    </div>
+  </details>
   <p class="keyboard-help">Keyboard: <kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd> give · <kbd>Shift + 1–3</kbd> take back · <kbd>C</kbd> check · <kbd>H</kbd> hint</p>
   <div class="sr-only" role="status" aria-live="polite" id="move-status"></div>
 </main>
