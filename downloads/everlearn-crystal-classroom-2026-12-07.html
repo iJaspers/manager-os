@@ -26,18 +26,18 @@
 <main class="shell">
   <header class="topbar">
     <div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 5c3-1 6 0 9 2 3-2 6-3 9-2v14c-3-1-6 0-9 2-3-2-6-3-9-2V5Z" stroke="#e5cd93" stroke-width="1.5"/><path d="M12 7v14M6 9l3 1M6 13l3 1m6-4 3-1m-3 5 3-1" stroke="#e5cd93" stroke-width="1.5"/></svg></span><span>EVERLEARN<small>THE ACADEMY</small></span></div>
-    <div class="top-actions"><button id="voice" class="utility" aria-pressed="false" aria-label="Turn read-aloud on"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m11 4-5 4H3v8h3l5 4V4Zm4 4c2 2 2 6 0 8m3-11c4 4 4 10 0 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="voice-label">Read aloud</span></button><button id="reset" class="utility">Start over</button></div>
+    <div class="top-actions"><button id="voice" class="utility" aria-pressed="false" aria-label="Turn read-aloud on"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m11 4-5 4H3v8h3l5 4V4Zm4 4c2 2 2 6 0 8m3-11c4 4 4 10 0 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="voice-label">Read aloud</span></button><button id="reset" class="utility">Reset pieces</button></div>
   </header>
   <section class="hero" aria-label="Introduction"><div><div class="eyebrow">A tiny playable experiment</div><h1>A little magic. An equal share.</h1><p>Three friends. A tray of crystals. Can you share them fairly?</p></div><div class="chapter"><div class="progress-dots" id="progress" aria-hidden="true"></div><span id="progress-label">0 of 4 rounds complete</span></div></section>
   <section class="classroom" aria-labelledby="task-title">
-    <div class="lesson-head"><div><h2 id="task-title">Share 12 crystals equally.</h2><p id="task-description">Use every crystal. Give each friend the same number.</p></div><span class="round-tag" id="round-tag">ROUND 1 / 4</span></div>
-    <div class="tray-wrap"><div class="tray" id="bank" data-drop="-1" aria-label="Crystal tray"><div class="bank-stat"><strong id="remaining">12</strong><span>left to share</span></div><div class="gems" id="bank-gems"></div></div><p class="hintline"><strong>Tap a friend or + to give.</strong> Drag crystals to move them.</p></div>
+    <div class="lesson-head"><div><h2 id="task-title">Share the crystals equally.</h2><p id="task-description">Use every crystal. Give each friend the same number.</p></div><span class="round-tag" id="round-tag">ROUND 1 / 4</span></div>
+    <div class="tray-wrap"><div class="tray" id="bank" data-drop="-1" aria-label="Crystal tray"><div class="bank-stat"><strong id="remaining">—</strong><span>left to share</span></div><div class="gems" id="bank-gems"></div></div><p class="hintline"><strong>Tap a friend or + to give.</strong> Drag crystals to move them.</p></div>
     <div class="friends" id="friends"></div>
     <div class="lesson-footer"><div class="feedback-row" id="feedback" data-tone="neutral"><div class="message-symbol" id="message-symbol" aria-hidden="true"></div><div class="message" id="message" role="status" aria-live="polite" aria-atomic="true">Make three equal groups. Then check your answer.</div></div><div class="actions"><button class="secondary" id="hint">A little hint</button><button class="primary" id="check">Check my answer</button><button class="primary" id="next" hidden>Next challenge</button></div></div>
     <div class="confetti" id="confetti" aria-hidden="true"></div>
   </section>
   <div class="footer-note"><span id="save-status">Progress stays on this browser.</span><button id="about" aria-expanded="false" aria-controls="about-panel">About this demo</button></div>
-  <div class="mini-info" id="about-panel" hidden><p><strong>One small Academy activity.</strong> This standalone experiment demonstrates an interactive lesson. It is not connected to the EVERLEARN game or its saves.</p><p>Use + to give a crystal and − to take one back. You can also drag between friends or back to the tray. Complete all four rounds, or replay any current round with Start over.</p><p>Only this activity’s progress is saved in this browser when storage is available. No account, tracking, downloads from other sites, or AI connection is needed. Read-aloud uses your device’s speech service where available.</p><p>“No hints this try” describes one attempt. It is not a learning assessment.</p></div>
+  <div class="mini-info" id="about-panel" hidden><p><strong>One small Academy activity.</strong> This standalone experiment demonstrates an interactive lesson. It is not connected to the EVERLEARN game or its saves.</p><p>Use + to give a crystal and − to take one back. You can also drag between friends or back to the tray. Each new set chooses four different crystal totals. Complete all four rounds, then Play again for a new set. Reset pieces keeps the current problem and any hints already used.</p><p>Only this activity’s progress is saved in this browser when storage is available. No account, tracking, downloads from other sites, or AI connection is needed. Read-aloud uses your device’s speech service where available.</p><p>“No hints on this problem” describes this activity only. Randomized practice is not a learning assessment.</p></div>
   <p class="keyboard-help">Keyboard: <kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd> give · <kbd>Shift + 1–3</kbd> take back · <kbd>C</kbd> check · <kbd>H</kbd> hint</p>
   <div class="sr-only" role="status" aria-live="polite" id="move-status"></div>
 </main>
@@ -45,18 +45,36 @@
 'use strict';
 // MODEL_START — the activity state is independent of presentation and speech.
 class CrystalLesson {
-  static totals = [12,9,15,18];
-  constructor(raw) {
+  static totalPool = [6,9,12,15,18];
+  static legacyTotals = [12,9,15,18];
+  static validTotals(totals){return Array.isArray(totals)&&totals.length===4&&new Set(totals).size===4&&totals.every(n=>CrystalLesson.totalPool.includes(n))}
+  static makeTotals(previous=[],random=Math.random){
+    let pool=CrystalLesson.totalPool.slice();
+    const totals=[];
+    for(let i=0;i<4;i++){
+      const eligible=pool.filter(n=>i>0||n!==previous[3]);
+      const total=eligible[Math.floor(random()*eligible.length)];
+      totals.push(total);pool=pool.filter(n=>n!==total);
+    }
+    // No retry loop: even a constant RNG cannot repeat the preceding sequence.
+    if(totals.every((n,i)=>n===previous[i]))[totals[0],totals[1]]=[totals[1],totals[0]];
+    return totals;
+  }
+  constructor(raw,random=Math.random) {
+    this.random=random;
     this.round=0;this.counts=[0,0,0];this.hints=0;this.solved=false;this.completed=[false,false,false,false];this.voice=false;
-    if(raw && raw.version===1 && Number.isInteger(raw.round) && raw.round>=0 && raw.round<4 && Array.isArray(raw.counts) && raw.counts.length===3 && raw.counts.every(n=>Number.isInteger(n)&&n>=0&&n<=CrystalLesson.totals[raw.round]) && raw.counts.reduce((a,b)=>a+b,0)<=CrystalLesson.totals[raw.round]) {
+    // Keep a legacy activity's exact questions until its next fresh set.
+    const savedTotals=raw?.version===1?CrystalLesson.legacyTotals.slice():raw?.version===2&&CrystalLesson.validTotals(raw.totals)?raw.totals.slice():null;
+    if(savedTotals && Number.isInteger(raw.round) && raw.round>=0 && raw.round<4 && Array.isArray(raw.counts) && raw.counts.length===3 && raw.counts.every(n=>Number.isInteger(n)&&n>=0&&n<=savedTotals[raw.round]) && raw.counts.reduce((a,b)=>a+b,0)<=savedTotals[raw.round]) {
+      this.totals=savedTotals;
       this.round=raw.round;this.counts=raw.counts.slice();this.hints=Number.isInteger(raw.hints)&&raw.hints>=0&&raw.hints<=3?raw.hints:0;
-      this.completed=Array.isArray(raw.completed)&&raw.completed.length===4?raw.completed.map(x=>x===true):[false,false,false,false];
+      this.completed=Array.from({length:4},(_,i)=>i<this.round&&raw.completed?.[i]===true);
       this.solved=raw.solved===true&&this.left===0&&this.counts.every(n=>n===this.total/3);
       if(this.solved)this.completed[this.round]=true;
       this.voice=raw.voice===true;
-    }
+    }else this.totals=CrystalLesson.makeTotals([],this.random);
   }
-  get total(){return CrystalLesson.totals[this.round]}
+  get total(){return this.totals[this.round]}
   get left(){return this.total-this.counts.reduce((a,b)=>a+b,0)}
   move(from,to){
     if(this.solved||![from,to].every(n=>Number.isInteger(n)&&n>=-1&&n<3)||from===to)return false;
@@ -72,12 +90,18 @@ class CrystalLesson {
     this.solved=true;this.completed[this.round]=true;return 'success';
   }
   hint(){if(!this.solved&&this.hints<3)this.hints++;return this.hints}
-  reset(){this.counts=[0,0,0];this.hints=0;this.solved=false}
-  next(){this.round=(this.round+1)%4;this.reset()}
-  serialize(){return {version:1,round:this.round,counts:this.counts.slice(),hints:this.hints,solved:this.solved,completed:this.completed.slice(),voice:this.voice}}
+  reset(){this.counts=[0,0,0];this.solved=false;this.completed[this.round]=false}
+  next(){
+    if(!this.solved)return false;
+    if(this.round===3){this.totals=CrystalLesson.makeTotals(this.totals,this.random);this.round=0;this.completed=[false,false,false,false]}
+    else this.round++;
+    this.hints=0;this.reset();return true;
+  }
+  serialize(){return {version:2,totals:this.totals.slice(),round:this.round,counts:this.counts.slice(),hints:this.hints,solved:this.solved,completed:this.completed.slice(),voice:this.voice}}
 }
 // MODEL_END
 (()=>{
+// Keep the original storage key so existing progress can migrate in place.
 const $=id=>document.getElementById(id), key='everlearn.crystal-classroom.v1';
 let stored=null,storageOK=true;
 try{stored=JSON.parse(localStorage.getItem(key)||'null')}catch{storageOK=false}
@@ -132,7 +156,7 @@ function message(text,tone='neutral',detail='',speak=true){
  if(speak)say(text+' '+detail);
 }
 function task(){return 'Share all '+lesson.total+' crystals. Give each friend the same number. Tap a friend or the plus button to give a crystal. The minus button takes one back.'}
-function successMessage(speak=true){message('Yes! '+lesson.total+' shared by 3 makes '+lesson.total/3+' each.','success',lesson.hints?'Completed with help this try. Nicely shared!':'No hints this try. Nicely shared!',speak)}
+function successMessage(speak=true){message('Yes! '+lesson.total+' shared by 3 makes '+lesson.total/3+' each.','success',lesson.hints?'Completed with help on this problem. Nicely shared!':'No hints on this problem. Nicely shared!',speak)}
 function celebrate(){if(reducedMotion)return;const host=$('confetti');host.replaceChildren();for(let i=0;i<24;i++){const p=document.createElement('span');p.className='spark';p.style.left=(8+Math.random()*84)+'%';p.style.background=['#f4cf7d','#9be3ce','#c9dae4'][i%3];p.style.setProperty('--drift',((Math.random()-.5)*160)+'px');p.style.animationDelay=Math.random()*.25+'s';host.append(p)}setTimeout(()=>host.replaceChildren(),1700)}
 function move(from,to){
  if(!lesson.move(from,to))return false;
@@ -154,15 +178,15 @@ function check(){
 function hint(){
  if(lesson.solved||lesson.hints>=3)return;
  const n=lesson.hint();render();
- if(n===1)message('Give one crystal to each friend.','hint','Try Ember, then Fern, then Nimbus.');
+ if(n===1)message('Give one crystal to each friend.','hint',lesson.counts.every(x=>x===lesson.counts[0])?'Try Ember, then Fern, then Nimbus.':'Use Reset pieces, then try Ember, Fern, and Nimbus.');
  else if(n===2)message('Go around again, one at a time.','hint','Keep going until the tray is empty.');
  else message('Each friend needs '+lesson.total/3+' crystals.','hint','Can you make three groups of '+lesson.total/3+'?');
 }
 document.querySelectorAll('[data-give]').forEach(b=>b.addEventListener('click',()=>move(-1,Number(b.dataset.give))));
 document.querySelectorAll('[data-take]').forEach(b=>b.addEventListener('click',()=>move(Number(b.dataset.take),-1)));
 $('check').addEventListener('click',check);$('hint').addEventListener('click',hint);
-$('reset').addEventListener('click',()=>{lesson.reset();render();message('A fresh try. Share all '+lesson.total+' crystals.','neutral','Give each friend the same number.');$('confetti').replaceChildren()});
-$('next').addEventListener('click',()=>{lesson.next();render();message('New challenge: '+lesson.total+' crystals!','neutral','Use every crystal. Give each friend the same number.');$('check').focus({preventScroll:true})});
+$('reset').addEventListener('click',()=>{lesson.reset();render();message('Try this problem again: '+lesson.total+' crystals.','neutral',lesson.hints?'Your hints still count for this problem.':'Give each friend the same number.');$('confetti').replaceChildren()});
+$('next').addEventListener('click',()=>{if(!lesson.next())return;render();message('New challenge: '+lesson.total+' crystals!','neutral','Use every crystal. Give each friend the same number.');$('check').focus({preventScroll:true})});
 $('voice').addEventListener('click',()=>{lesson.voice=!lesson.voice;render();if(lesson.voice)say(lesson.solved?'You shared '+lesson.total+' crystals equally. '+lesson.total/3+' each.':task());else if(voiceAvailable)speechSynthesis.cancel()});
 $('about').addEventListener('click',()=>{const open=$('about-panel').hidden;$('about-panel').hidden=!open;$('about').setAttribute('aria-expanded',String(open))});
 document.addEventListener('keydown',e=>{
