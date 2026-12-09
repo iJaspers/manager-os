@@ -1,10 +1,10 @@
 # Merkium / Puma 1.0 | third-party source intake
 
 **Intake date:** 2026-12-08  
-**State:** RESEARCH STAGED / NOT INSTALLED / NOT INTEGRATED / NOT ACCEPTED  
+**State:** RESEARCH STAGED + OFFLINE UTILITY TESTED / NOT INSTALLED / NOT CONNECTED / NOT ACCEPTED FOR LIVE USE  
 **Owner:** existing WIT / Agent Foundry research and capability-evaluation workflow. No new project or recurring automation.  
 **Budget:** C$0 additional spending.  
-**Scope:** public links and synthetic-data test plan only. Do not put private data, credentials or model weights in this repository.
+**Scope:** public links, original dependency-free local metadata gate and synthetic tests. No real provider call, personal data, credentials, model weights or new automations.
 
 ## Sources and artefacts
 
@@ -42,3 +42,18 @@ Suggested fixtures: 3 code tasks with executed unit tests; 2 structured-JSON val
 - **STOP / ROLLBACK:** any unverified pricing, provenance, unsafe response, data exposure or reproducible test regression leaves this candidate parked. Removal of this reference has no runtime impact.
 
 This intake is descriptive metadata, **not** a release, endorsement, source licence grant, or authority to connect third-party services.
+
+## Accepted no-cost extraction | 2026-12-08
+
+**Reusable, independent utility:** [merkium-free-gate.mjs](merkium-free-gate.mjs) and [11 offline tests](merkium-free-gate.test.mjs). These use only built-in Node.js features and no provider, API key, billing step, dependency install or network connection. Execute in an approved Node 18+ environment with `node --test research/third-party/merkium-free-gate.test.mjs`.
+
+- Checks candidate model IDs against the explicitly documented free set, and a **separately supplied** `GET /models` response for `is_free: true`, `owned_by: merkium-labs`, unique identity, and optional advertised tool metadata.
+- Refuses unknown/paid/ambiguous/missing model metadata; returns `authorizedToCall: false` even on a match. A third-party `is_free` flag is not a spending guarantee or permission to send real data. Host permission and current provider billing terms remain separate gates.
+- Preserves Puma's Ollama localhost address as **reference metadata only**; does not download the 1.44 GB weights or infer Ollama is installed.
+- Local preparation: **11/11 offline synthetic tests PASS** on Node 22.16.0; public GitHub branch readback is the separate source-control receipt. No live API test, performance benchmark, production certification or model quality claim.
+- Fit: reference from existing WIT Connector Doctor / provider-selection testing if useful. Do not duplicate its authorization binding, change WIT's default provider, merge automatically, publish a new product, alter scheduler or spend money.
+
+**Retained:** open-weight local candidate + compatibility pattern + explicit zero-cost metadata guard.  
+**Rejected as unnecessary:** another agent or framework, speculative benchmark claims, direct hosted integration, API-account creation, new purchases and unattended model downloads.
+
+**Rollback:** abandon this research branch or remove these three research-only files after checking downstream references. Existing production and main remain unchanged.
