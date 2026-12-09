@@ -59,13 +59,14 @@ export function inspectOllamaBaseUrl(value) {
  * Neither an output string nor a model's claimed citations certify its origin.
  * Only a trusted host can independently attach real receipts.
  */
-export function classifyResearchReply({ source, text, claimedVerified } = {}) {
+export function classifyResearchReply(input = {}) {
+  const { source, text, claimedVerified } = input && typeof input === 'object' ? input : {};
   if (!['sample', 'ollama', 'cloud'].includes(source) ||
       typeof text !== 'string' || text.length > 100_000) {
     return Object.freeze({
       state: 'UNKNOWN_OR_UNSAFE',
       label: 'Unverified output',
-      modelCalled: false,
+      modelCalled: null,
       sourceVerified: false,
       completionVerified: false
     });
@@ -85,7 +86,7 @@ export function classifyResearchReply({ source, text, claimedVerified } = {}) {
   return Object.freeze({
     state: 'MODEL_CLAIM_UNVERIFIED',
     label: source === 'ollama' ? 'Local model claim, not verified' : 'Cloud model claim, not verified',
-    modelCalled: false,
+    modelCalled: null,
     sourceVerified: false,
     completionVerified: false
   });
