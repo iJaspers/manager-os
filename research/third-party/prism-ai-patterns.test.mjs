@@ -54,17 +54,20 @@ test('sample answers are labeled explicitly and never marked verified', () => {
 test('a fabricated citation in a model answer is not verified evidence', () => {
   const x = classifyResearchReply({source:'ollama',text:'Done. [source](https://example.com)',claimedVerified:true});
   assert.equal(x.state, 'MODEL_CLAIM_UNVERIFIED');
+  assert.equal(x.modelCalled, null);
   assert.equal(x.sourceVerified, false);
   assert.equal(x.completionVerified, false);
 });
 test('cloud origin claims never trigger a paid provider call', () => {
   const x = classifyResearchReply({source:'cloud',text:'A reply',claimedVerified:true});
   assert.equal(x.state, 'MODEL_CLAIM_UNVERIFIED');
+  assert.equal(x.modelCalled, null);
   assert.equal(x.completionVerified, false);
 });
 test('unknown or unsafe sources are not promoted', () => {
-  for (const value of [{source:'personal',text:'x'}, {source:'sample',text:3}, {source:'ollama',text:'x'.repeat(100001)}, {}]) {
+  for (const value of [{source:'personal',text:'x'}, {source:'sample',text:3}, {source:'ollama',text:'x'.repeat(100001)}, {}, null]) {
     assert.equal(classifyResearchReply(value).state, 'UNKNOWN_OR_UNSAFE');
+    assert.equal(classifyResearchReply(value).modelCalled, null);
   }
 });
 test('all output objects are immutable', () => {
