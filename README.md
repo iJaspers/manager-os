@@ -8,6 +8,12 @@ It is not a separate AI model. Witburrow supplies the operating rules around the
 
 **Start with one task.** [Open the Witburrow Workshop](https://headless-fcinjvilnab-thatianguy-140a.wix-site-host.com/) to search the tool library or try a browser demo. [Use Scout in your own AI](tools/DISCOVERY_QUICK_START.md) for a research question. [Open The Wrong Arcade](https://headless-ahvukxjxnqc-thatianguy-140a.wix-site-host.com/) to play the games. Each opens independently. [Choose a task and start with an existing public tool](tools/README.md#choose-a-task-and-start) for current versions, runtime requirements and fictional demonstrations. The [WIT home page](https://www.ijaspers.com/post/manager-os) links back to both sites.
 
+## Start here — first-time WIT setup (28 December 2026)
+
+**[Download the single-file WIT setup starter](https://raw.githubusercontent.com/iJaspers/manager-os/main/downloads/WIT_START_HERE_2026.12.28.1.txt)** (WIT-ONBOARD-2026.12.28.1). Upload it to the AI you use and say: **“Upload and integrate WIT. Run the first-time commissioning walkthrough.”** This is the guided installation path; the fictional beginner exercise is only a demo. A summary or first report is not proof of integration. WIT discovers relevant host capabilities, asks before connecting or writing, verifies a private save/readback or provides a manual handoff, and requires observed fresh-chat recovery before claiming commissioned status. No connector is mandatory. This onboarding edition embeds the byte-identical October stable starter; historical filenames and release IDs remain valid.
+
+[Verification scope and test receipt](docs/WIT_ONBOARDING_2026-12-28.md). Existing deployments review locally, preserve their custom settings, and do not rerun setup unnecessarily.
+
 ## Name transition - October 22, 2026
 
 Manager OS (MOS) is now **Witburrow**. The manager's default name is **Wit**. This is a soft rename, not a new stable package or a forced remote change.
