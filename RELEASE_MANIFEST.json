@@ -225,6 +225,20 @@
       "public_download_verified": true,
       "website_verified": true,
       "website_url": "https://www.ijaspers.com/post/witburrow-tools"
+    },
+    "public_onboarding_2026_12_28": {
+      "edition": "WIT-ONBOARD-2026.12.28.1",
+      "published_at": "2026-12-28",
+      "filename": "WIT_START_HERE_2026.12.28.1.txt",
+      "url": "https://raw.githubusercontent.com/iJaspers/manager-os/main/downloads/WIT_START_HERE_2026.12.28.1.txt",
+      "size_bytes": 25859,
+      "sha256": "3be26c113b982b59e3f869dbc370a46f7018a749b17b2cc327d186cdeaa2bf7d",
+      "core_release_id": "MOS-2026.10.12.1",
+      "stable_artifacts_unchanged": true,
+      "automatic_install": false,
+      "requires_local_operator_approval": true,
+      "verification_scope": "21 local structural, scenario-oracle and fresh-process storage checks; independent fresh AI/connector acceptance not run",
+      "receipt": "docs/WIT_ONBOARDING_2026-12-28.md"
     }
   }
 }
